@@ -1,36 +1,60 @@
 <!DOCTYPE html>
-<html lang="pt-BR"
+<html lang="pt-BR">
   <head>
-  <meta charcet="UTF-8">
-    <meta name="viewport"content="width=device-Width,inicial-scale=1.0">
-  <title>Mercadinho</title>
-  <style>
-    body(font-family:Arial;text-align:center;padding:20px;background:#f2f2f2;)
-    h1{color:#2e7d32;}
-    input{padding:10px; width: 70%; border-radius: 8px; border: 1px solid #ccc;}
-
-    button{padding: 10px 15px; background:#2e7d32;color: white;border: nome;border-radius:8px;}
-
-    ul{list-style:none;padding: 0;}
-    li{background:white; margin:5px;padding:10px;border-radius:8px;}
-  </style>
-</head>
+    <metacharset="UTF-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1.0">
+      <title>Mercadinho-Minha lista</title>
+      <style>
+        body{font-family:Arial,sans-serif;background:#f2f2f2;padding:16px;max-width:500px;margin:0 auto}
+        h1{text-align:center}
+        input{width:100%;padding:12px;margin:6px 0;box-sizing:border-box;font-size:16px;border-radius:8px;border:1px solid#ccc}
+        button{width:100%;padding:14px;background:#22c55e;color:white;border:none;border-radius:8px;font-size:18px;font-weight:bold}
+        #msg{text-aling:center;margin:12px 0;min-height:20px}
+        .card{background:white;padding:12px;border-radius:10px;margin-top:12px}
+        .item{display:flex;justify-content:space-between;pedding:8px 0;border-bottom:1px solid #eee}
+        .item button{width:auto;padding:4px 10px;backgraund:#ef4444;font-size:14px}
+        .total{font-size:22px;font-weight:bold;text-align:right}
+        .limpar{backgraund:#999;margin-top:10px}
+      </style>
+  </head>
   <body>
-    <h1>Mercadinho</h1>
-    <p>Minha lista de compras</p>
-    <input id="produto" placeholder="Digita o produto...">
-    <button onclick="adicionar()">Adicionar</button>
-    <ul id="lista"></ul>
+    <h1>MEU CARRINHO DO MERCADO</h1>
+    <input id="nome"placeholder="O que você pegou? Ex Arroz">
+    <input id="preco"type="number"inputmode="decimal"placeholder="PRECO?Ex:32,90">
+    <button onclick="adicionar()">ADICIONAR NO CARRINHO</button>
+    <div id="msg">Digite o que você pegou no mercado</div>
+    <div class="card">
+      <div id="qtd">Seu carrinho: 0 itens</div>
+      <div class="total"id="total">TOTAL:R$0,00</div>
+      <div id="lista"></div>
+      <button class="limpar" onclick="limpar()">Limpar tudo</button>
+    </div>
     <script>
+    let carrinho = JSON.parse(localStorage.getltem('mercadinho')||'[]');
+      function salvar(){localStorage.setltem('mercadinho',JSON.stringify(carrinho));
+                        mostrar();}
       function adicionar(){
-        let campo=document.getElementByld("produto");
-        if(campo.value==="")return;
-        let item=document.createElement("li");
-        item.textContent=campo.value;
-        document.getElementByld("lista").appendChild(item);
-        campo.value="";
-      }
+        let nome=document.getElementByld('nome').value.trim();
+        let preco=parseFloat(document.getElementByld('preco').valuereplace(',','.'))ll 0;
+        if(!nome){document.getElementByld('msg').innerText="Digite alguma coisa primeiro!';return;}
+          if(carrinho.some(i=>i.nome.toLowerCase()===nome.toLowerCase())){
+          document.getElementByld('msg').innerText='OPA!'+nome+'JÁ TÁ NO CARRINHO! Não pega de novo!';return;}
+                  carrinho.push({nome,preco});
+                  document.getElementByld('msg').innerText=nome+'colocando no carrinho.Beleza!';
+                  document.getElementByld('nome').value=";
+                    document.getElementByld('preco').value=";
+                    salvar();
+                 }
+        function remove(i){carrinho.splice(i.1);salvar();}
+        function limpar(){carrinho=[];salvar();}
+        function mostrar(){
+          let total=carrinho.reduce((s,i.preco,0);
+          document.getElementByld('qtd').innerText='Seu carrinho:'+carrinho.length+'itens';
+          document.getElementByld('total').innerText='TOTAL:R$'+total.toFixed(2).replace('.',',');
+          document.getElementByld('lista').innerHTML = carrinho.map((i.idx)=>'<div class="item"><span>'+i.nome+'-R$'+i.preco.toFixed(2).replace('.',',')+'</span><button onclick="remover('+idx+')">x</button></div>').join(");
+                                                                                                                                                                                                                            }
+        mostrar();
+        
     </script>
   </body>
 </html>
-
