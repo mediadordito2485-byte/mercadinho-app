@@ -36,7 +36,7 @@
       function adicionar(){
         let nome=document.getElementById('nome').value.trim();
         let preco=parseFloat(document.getElementById('preco').value.replace(',','.'));
-        if(!nome){document.getElementById('msg').innerText="Digite alguma coisa primeiro!';return;}
+        if(!nome){document.getElementById('msg').innerText="Digite alguma coisa primeiro!";return;}
           if(carrinho.some(i=>i.nome.toLowerCase()===nome.toLowerCase())){
           document.getElementById('msg').innerText='OPA!'+nome+'JÁ TÁ NO CARRINHO! Não pega de novo!';return;}
                   carrinho.push({nome,preco});
@@ -45,10 +45,10 @@
                     document.getElementById('preco').value="";
                     salvar();
                  }
-        function remove(i){carrinho.splice(i.1);salvar();}
+        function remover(i){carrinho.splice(i,1);salvar();}
         function limpar(){carrinho=[];salvar();}
         function mostrar(){
-          let total=carrinho.reduce((s,i.preco,0);
+          let total=carrinho.reduce((s,i=>s+1.preco,0);
           document.getElementById('qtd').innerText='Seu carrinho:'+carrinho.length+'itens';
           document.getElementById('total').innerText='TOTAL:R$'+total.toFixed(2).replace('.',',');
           document.getElementById('lista').innerHTML = carrinho.map((i.idx)=>'<div class="item"><span>'+i.nome+'-R$'+i.preco.toFixed(2).replace('.',',')+'</span><button onclick="remover('+idx+')">x</button></div>').join(");
