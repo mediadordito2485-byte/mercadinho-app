@@ -20,7 +20,7 @@
   <body>
     <h1>MEU CARRINHO DO MERCADO</h1>
     <input id="nome"placeholder="O que você pegou? Ex Arroz">
-    <input id="preco"type="number"inputmode="decimal"placeholder="PRECO?Ex:32,90">
+    <input id="preco" placeholder="PRECO?">
     <button onclick="adicionar()">ADICIONAR NO CARRINHO</button>
     <div id="msg">Digite o que você pegou no mercado</div>
     <div class="card">
@@ -35,7 +35,7 @@
                         mostrar();}
       function adicionar(){
         let nome=document.getElementByld('nome').value.trim();
-        let preco=parseFloat(document.getElementByld('preco').valuereplace(',','.'))ll 0;
+        let preco=parseFloat(document.getElementByld('preco').value.replace(',','.'));
         if(!nome){document.getElementByld('msg').innerText="Digite alguma coisa primeiro!';return;}
           if(carrinho.some(i=>i.nome.toLowerCase()===nome.toLowerCase())){
           document.getElementByld('msg').innerText='OPA!'+nome+'JÁ TÁ NO CARRINHO! Não pega de novo!';return;}
