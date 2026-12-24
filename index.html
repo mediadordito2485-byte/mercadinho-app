@@ -34,24 +34,24 @@
       function salvar(){localStorage.setltem('mercadinho',JSON.stringify(carrinho));
                         mostrar();}
       function adicionar(){
-        let nome=document.getElementByld('nome').value.trim();
-        let preco=parseFloat(document.getElementByld('preco').value.replace(',','.'));
-        if(!nome){document.getElementByld('msg').innerText="Digite alguma coisa primeiro!';return;}
+        let nome=document.getElementByLd('nome').value.trim();
+        let preco=parseFloat(document.getElementByLd('preco').value.replace(',','.'));
+        if(!nome){document.getElementByLd('msg').innerText="Digite alguma coisa primeiro!';return;}
           if(carrinho.some(i=>i.nome.toLowerCase()===nome.toLowerCase())){
           document.getElementByld('msg').innerText='OPA!'+nome+'JÁ TÁ NO CARRINHO! Não pega de novo!';return;}
                   carrinho.push({nome,preco});
-                  document.getElementByld('msg').innerText=nome+'colocando no carrinho.Beleza!';
-                  document.getElementByld('nome').value=";
-                    document.getElementByld('preco').value=";
+                  document.getElementByLd('msg').innerText=nome+'colocando no carrinho.Beleza!';
+                  document.getElementByLd('nome').value=";
+                    document.getElementByLd('preco').value=";
                     salvar();
                  }
         function remove(i){carrinho.splice(i.1);salvar();}
         function limpar(){carrinho=[];salvar();}
         function mostrar(){
           let total=carrinho.reduce((s,i.preco,0);
-          document.getElementByld('qtd').innerText='Seu carrinho:'+carrinho.length+'itens';
-          document.getElementByld('total').innerText='TOTAL:R$'+total.toFixed(2).replace('.',',');
-          document.getElementByld('lista').innerHTML = carrinho.map((i.idx)=>'<div class="item"><span>'+i.nome+'-R$'+i.preco.toFixed(2).replace('.',',')+'</span><button onclick="remover('+idx+')">x</button></div>').join(");
+          document.getElementByLd('qtd').innerText='Seu carrinho:'+carrinho.length+'itens';
+          document.getElementByLd('total').innerText='TOTAL:R$'+total.toFixed(2).replace('.',',');
+          document.getElementByLd('lista').innerHTML = carrinho.map((i.idx)=>'<div class="item"><span>'+i.nome+'-R$'+i.preco.toFixed(2).replace('.',',')+'</span><button onclick="remover('+idx+')">x</button></div>').join(");
                                                                                                                                                                                                                             }
         mostrar();
         
