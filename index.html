@@ -31,7 +31,7 @@
     </div>
     <script>
     let carrinho = JSON.parse(localStorage.getItem('mercadinho')||'[]');
-      function salvar(){localStorage.setltem('mercadinho',JSON.stringify(carrinho));
+      function salvar(){localStorage.setItem('mercadinho',JSON.stringify(carrinho));
                         mostrar();}
       function adicionar(){
         let nome=document.getElementById('nome').value.trim();
@@ -48,10 +48,10 @@
         function remover(i){carrinho.splice(i,1);salvar();}
         function limpar(){carrinho=[];salvar();}
         function mostrar(){
-          let total=carrinho.reduce((s,i=>s+1.preco,0);
+          let total=carrinho.reduce((s,i)=>s+1.preco,0);
           document.getElementById('qtd').innerText='Seu carrinho:'+carrinho.length+'itens';
           document.getElementById('total').innerText='TOTAL:R$'+total.toFixed(2).replace('.',',');
-          document.getElementById('lista').innerHTML = carrinho.map((i.idx)=>'<div class="item"><span>'+i.nome+'-R$'+i.preco.toFixed(2).replace('.',',')+'</span><button onclick="remover('+idx+')">x</button></div>').join(");
+          document.getElementById('lista').innerHTML = carrinho.map((i,idx)=>'<div class="item"><span>'+i.nome+'-R$'+i.preco.toFixed(2).replace('.',',')+'</span><button onclick="remover('+idx+')">x</button></div>').join(");
                                                                                                                                                                                                                             }
         mostrar();
         
