@@ -30,7 +30,7 @@
       <button class="limpar" onclick="limpar()">Limpar tudo</button>
     </div>
     <script>
-    let carrinho = JSON.parse(localStorage.getltem('mercadinho')||'[]');
+    let carrinho = JSON.parse(localStorage.getItem('mercadinho')||'[]');
       function salvar(){localStorage.setltem('mercadinho',JSON.stringify(carrinho));
                         mostrar();}
       function adicionar(){
@@ -41,8 +41,8 @@
           document.getElementById('msg').innerText='OPA!'+nome+'JÁ TÁ NO CARRINHO! Não pega de novo!';return;}
                   carrinho.push({nome,preco});
                   document.getElementById('msg').innerText=nome+'colocando no carrinho.Beleza!';
-                  document.getElementById('nome').value=";
-                    document.getElementById('preco').value=";
+                  document.getElementById('nome').value="";
+                    document.getElementById('preco').value="";
                     salvar();
                  }
         function remove(i){carrinho.splice(i.1);salvar();}
