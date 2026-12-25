@@ -32,7 +32,7 @@
     <script>
     let carrinho=[];
       ty(carrinho=JSON.parse(localStorege.getItem('mercadinho')||'[]');)catch(e){carrinho=[];}
-      function salvar(){localStorage.setItem('mercadinho',JSON.stringify(carrinho));
+      function salvar(){localStorage.setItem('mercadinho',JSON.stringify(carrinho=carrinho.filter(function(i){return i && i.nome;});
                         mostrar();}
       function adicionar(){
         let nome=document.getElementById('nome').value.trim();
