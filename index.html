@@ -30,7 +30,8 @@
       <button class="limpar" onclick="limpar()">Limpar tudo</button>
     </div>
     <script>
-    let carrinho = JSON.parse(localStorage.getItem('mercadinho')||'[]');
+    let carrinho=[];
+      ty(carrinho=JSON.parse(localStorege.getItem('mercadinho')||'[]');)catch(e){carrinho=[];}
       function salvar(){localStorage.setItem('mercadinho',JSON.stringify(carrinho));
                         mostrar();}
       function adicionar(){
