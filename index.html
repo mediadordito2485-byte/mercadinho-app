@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
   <head>
-    <metacharset="UTF-8">
+    <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width,initial-scale=1.0">
       <title>Mercadinho-Minha lista</title>
       <style>
@@ -35,7 +35,7 @@
                         mostrar();}
       function adicionar(){
         let nome=document.getElementById('nome').value.trim();
-        let preco=parseFloat(document.getElementById('preco').value.replace(',','.'));
+        let preco=parseFloat(document.getElementById('preco').value.replace(',','.')) || 0 ;
         if(!nome){document.getElementById('msg').innerText="Digite alguma coisa primeiro!";return;}
           if(carrinho.some(i=>i.nome.toLowerCase()===nome.toLowerCase())){
           document.getElementById('msg').innerText='OPA!'+nome+'JÁ TÁ NO CARRINHO! Não pega de novo!';return;}
